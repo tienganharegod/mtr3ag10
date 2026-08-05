@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Practice Test - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #ff758c;
+            --primary-dark: #ff4757;
+            --secondary: #ffb199;
+            --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #feada6 100%);
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --highlight: #E8D5FF;
+            --highlight-text: #2D0C57;
+            --text-main: #2D3436;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            user-select: text;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.3) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ctext x='10' y='30' font-size='20'%3E🌐%3C/text%3E%3Ctext x='50' y='70' font-size='20'%3E🎵%3C/text%3E%3Ctext x='70' y='30' font-size='20'%3E⭐%3C/text%3E%3C/svg%3E");
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Top Header Control Bar */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            z-index: 100;
+            border-bottom: 3px solid #ff758c;
+        }
+
+        .author-tag {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #d63031;
+            background: #ffeaa7;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 2px solid #fdcb6e;
+            box-shadow: 0 2px 0 #e1b12c;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timer-btn {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #d63031;
+            transition: all 0.2s ease;
+            font-size: 0.88rem;
+        }
+
+        .timer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #d63031;
+        }
+
+        .timer-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #d63031;
+        }
+
+        .timer-display {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #2d3436;
+            background: #fff;
+            padding: 4px 14px;
+            border-radius: 12px;
+            border: 2px solid #dfe6e9;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar-container {
+            width: 160px;
+            height: 16px;
+            background: #dfe6e9;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #b2bec3;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00b894, #00cec9);
+            transition: width 0.4s ease;
+        }
+
+        /* Split-Screen Main Container */
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 58px);
+            overflow: hidden;
+            padding: 14px;
+            gap: 14px;
+        }
+
+        .pane {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 4px solid #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        /* Tabs Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #dfe6e9;
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #f1f2f6;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            color: #636e72;
+            transition: all 0.2s ease;
+            font-size: 0.88rem;
+            box-shadow: 0 3px 0 #b2bec3;
+        }
+
+        .tab-btn.active {
+            background: #ff758c;
+            color: white;
+            box-shadow: 0 4px 0 #d63031;
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .passage-title {
+            color: #d63031;
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            text-align: center;
+            text-shadow: 1px 1px 0px #ffeaa7;
+        }
+
+        .paragraph {
+            margin-bottom: 18px;
+            line-height: 1.8;
+            font-size: 1.02rem;
+            background: #fff;
+            padding: 16px;
+            border-radius: 14px;
+            border-left: 6px solid #ff758c;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+        }
+
+        .paragraph.flash-highlight {
+            background: #fff3bf !important;
+            border-left-color: #f1c40f !important;
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+        }
+
+        /* Translation Toggle */
+        .translate-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #74b9ff;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #0984e3;
+            transition: all 0.2s;
+        }
+
+        .translate-btn:hover {
+            background: #0984e3;
+        }
+
+        .translation-text {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            background: #e1f5fe;
+            border-radius: 10px;
+            font-style: italic;
+            color: #0277bd;
+            font-size: 0.93rem;
+            line-height: 1.65;
+            border: 1px dashed #81d4fa;
+        }
+
+        /* Text Highlight Effect */
+        ::selection {
+            background-color: var(--highlight);
+            color: var(--highlight-text);
+        }
+
+        .highlighted {
+            background-color: var(--highlight);
+            color: var(--highlight-text);
+            border-radius: 4px;
+            padding: 2px 4px;
+            font-weight: 700;
+        }
+
+        /* Glossary Table */
+        .glossary-section {
+            margin-top: 26px;
+            background: #fff;
+            padding: 18px;
+            border-radius: 16px;
+            border: 3px dashed #ff758c;
+        }
+
+        .glossary-title {
+            font-weight: 900;
+            color: #e84393;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        .glossary-table th, .glossary-table td {
+            border: 1px solid #ffeaa7;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .glossary-table th {
+            background: #ffeaa7;
+            color: #d63031;
+            font-weight: 800;
+        }
+
+        .glossary-table tr:nth-child(even) {
+            background: #fffcf0;
+        }
+
+        .question-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 2px solid #ffeaa7;
+            transition: transform 0.2s ease;
+        }
+
+        .question-title {
+            font-weight: 800;
+            font-size: 1.02rem;
+            margin-bottom: 14px;
+            color: #2d3436;
+            line-height: 1.5;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dfe6e9;
+            padding: 10px 14px;
+            border-radius: 14px;
+            text-align: left;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b2bec3;
+            transition: all 0.2s ease;
+            font-size: 0.92rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: scale(1.01);
+            background: #ffeaa7;
+        }
+
+        .option-btn.correct {
+            background: var(--correct) !important;
+            color: white !important;
+            border-color: #00b894 !important;
+            box-shadow: 0 4px 0 #00875a !important;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong) !important;
+            color: white !important;
+            border-color: #d63031 !important;
+            box-shadow: 0 4px 0 #b21f1f !important;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Detailed Explanation Box */
+        .explanation-box {
+            display: none;
+            margin-top: 16px;
+            background: #f1f2f6;
+            padding: 16px;
+            border-radius: 14px;
+            border-left: 6px solid #6c5ce7;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .exp-step-title {
+            font-weight: 900;
+            color: #6c5ce7;
+            margin-top: 8px;
+            margin-bottom: 2px;
+        }
+
+        .exp-target {
+            background: #fff3bf;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 800;
+            color: #d63031;
+        }
+
+        .locate-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 0 #4b6584;
+            transition: all 0.2s;
+        }
+
+        .locate-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0;
+        }
+
+        /* Modal Overlay & Results */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 6px solid #ff758c;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .submit-all-btn {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #00875a;
+            margin: 20px auto 0 auto;
+            display: block;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .submit-all-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #00875a;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Header -->
+    <header>
+        <div class="author-tag">Giáo viên: Ms Lê Hằng English</div>
+        
+        <div class="timer-container">
+            <button class="timer-btn" id="start-timer-btn" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI ⏱️</button>
+            <div class="timer-display" id="timer-display">20:00</div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-weight: 900; font-size: 0.82rem; color: #2d3436;">TIẾN ĐỘ:</span>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span id="progress-text" style="font-weight: 900; font-size: 0.85rem; color: #d63031;">0%</span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- Left Pane: Reading Passages with Tabs -->
+        <div class="pane" id="passage-pane">
+            
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('pass1')">Passage 1: Internet Inventions (Q16-20)</button>
+                <button class="tab-btn" onclick="switchTab('pass2')">Passage 2: What Is Music? (Q21-28)</button>
+            </div>
+
+            <!-- PASSAGE 1 -->
+            <div class="tab-content active" id="pass1">
+                <h1 class="passage-title">THE REVOLUTION OF THE INTERNET 🌐</h1>
+                
+                <div class="paragraph" id="pass1_p1">
+                    <strong>[Đoạn 1]</strong> Countless inventions have been created throughout history, (16) __________. In my view, the most significant invention of all is the Internet.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t1_1')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t1_1">Vô số phát minh đã được tạo ra trong suốt lịch sử loài người, và nhiều phát minh trong số đó đã biến đổi sâu sắc cuộc sống con người. Theo quan điểm của tôi, phát minh quan trọng nhất trong tất cả chính là Mạng Internet.</div>
+                </div>
+
+                <div class="paragraph" id="pass1_p2">
+                    <strong>[Đoạn 2]</strong> The Internet is vital because it has revolutionized the way (17) __________. For instance, human communication has been dramatically reshaped. Instead of waiting days for letters to arrive, we can now interact with one another instantly through digital platforms. In fact, many individuals spend more time engaging (18) __________. If you walk into a modern café today, (19) __________ or laptops rather than conversing with the person sitting next to them.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t1_2')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t1_2">Internet rất thiết yếu vì nó đã cách mạng hóa cách chúng ta sống trên nhiều khía cạnh. Chẳng hạn, sự giao tiếp giữa con người đã được định hình lại một cách mạnh mẽ. Thay vì chờ đợi hàng ngày trời để thư tới, giờ đây chúng ta có thể tương tác với nhau ngay lập tức qua các nền tảng kỹ thuật số. Trên thực tế, nhiều cá nhân dành nhiều thời gian tương tác với người khác trực tuyến hơn là trò chuyện trực tiếp. Nếu bạn bước vào một quán cà phê hiện đại ngày nay, bạn có thể sẽ thấy hầu hết mọi người đắm chìm vào điện thoại thông minh hoặc máy tính xách tay thay vì trò chuyện với người ngồi cạnh mình.</div>
+                </div>
+
+                <div class="paragraph" id="pass1_p3">
+                    <strong>[Đoạn 3]</strong> Moreover, the Internet has enabled new modes of collaboration that were previously unimaginable. Remote work and international cooperation are now commonplace. By connecting a computer to the Internet, (20) __________. This connectivity allows individuals from different corners of the world to collaborate on projects seamlessly, even without meeting in person. Although the Internet is a relatively recent invention, it has already become indispensable in our daily lives. Without it, modern society would function in an entirely different—and far less efficient—manner.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t1_3')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t1_3">Hơn nữa, Internet đã cho phép các phương thức hợp tác mới mà trước đây không thể tưởng tượng được. Làm việc từ xa và hợp tác quốc tế giờ đây đã trở thành điều phổ biến. Bằng cách kết nối máy tính với Internet, con người có thể tiếp cận cùng một nguồn tài nguyên mà không phụ thuộc vào vị trí địa lý của họ. Khả năng kết nối này cho phép các cá nhân từ những góc khác nhau trên thế giới hợp tác trong các dự án một cách liền mạch, ngay cả khi không gặp mặt trực tiếp. Mặc dù Internet là một phát minh tương đối gần đây, nó đã trở thành điều không thể thiếu trong cuộc sống hàng ngày. Nếu không có nó, xã hội hiện đại sẽ hoạt động theo một cách hoàn toàn khác—và kém hiệu quả hơn nhiều.</div>
+                </div>
+
+                <!-- Glossary 1 -->
+                <div class="glossary-section">
+                    <div class="glossary-title">📚 GLOSSARY (TỪ VỰNG PASSAGE 1)</div>
+                    <table class="glossary-table">
+                        <thead><tr><th>#</th><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th><th>Synonym / Đồng nghĩa</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Revolutionize</td><td>v</td><td>Cách mạng hóa</td><td>Transform, overhaul</td></tr>
+                            <tr><td>2</td><td>Profoundly</td><td>adv</td><td>Sâu sắc, thâm thúy</td><td>Deeply, greatly</td></tr>
+                            <tr><td>3</td><td>Interactive</td><td>adj</td><td>Tương tác</td><td>Reciprocal, communicative</td></tr>
+                            <tr><td>4</td><td>Immersed</td><td>adj</td><td>Đắm chìm, mải mê</td><td>Absorbed, engrossed</td></tr>
+                            <tr><td>5</td><td>Commonplace</td><td>adj</td><td>Phổ biến, quen thuộc</td><td>Widespread, routine</td></tr>
+                            <tr><td>6</td><td>Seamlessly</td><td>adv</td><td>Liền mạch, mượt mà</td><td>Smoothly, flawlessly</td></tr>
+                            <tr><td>7</td><td>Indispensable</td><td>adj</td><td>Không thể thiếu</td><td>Essential, vital</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PASSAGE 2 -->
+            <div class="tab-content" id="pass2">
+                <h1 class="passage-title">WHAT IS MUSIC? 🎵</h1>
+                
+                <div class="paragraph" id="pass2_p1">
+                    <strong>[Đoạn 1]</strong> Music has likely existed since the beginning of human history and even before civilization. However, defining music is still difficult. For instance, birdsong is melodic but not made with the purpose of being music. Some argue it cannot be considered real music.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_1')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_1">Âm nhạc có lẽ đã tồn tại từ khi bắt đầu lịch sử loài người và thậm chí trước cả văn minh. Tuy nhiên, định nghĩa âm nhạc vẫn rất khó khăn. Chẳng hạn, tiếng chim hót có giai điệu nhưng không được tạo ra với mục đích làm âm nhạc. Một số người tranh cãi rằng nó không thể được coi là âm nhạc thực sự.</div>
+                </div>
+
+                <div class="paragraph" id="pass2_p2">
+                    <strong>[Đoạn 2]</strong> Modern composers have challenged traditional ideas of music. For example, John Cage created works based on silence, claiming they were music. Because of such changes, music is now seen as something defined by the listener — like beauty, it depends on personal perception.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_2')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_2">Các nhà soạn nhạc hiện đại đã thách thức những quan niệm truyền thống về âm nhạc. Ví dụ, John Cage đã tạo ra các tác phẩm dựa trên sự im lặng, khẳng định rằng chúng là âm nhạc. Vì những thay đổi như vậy, âm nhạc giờ đây được xem là điều do người nghe định nghĩa — giống như vẻ đẹp, nó phụ thuộc vào cảm nhận cá nhân.</div>
+                </div>
+
+                <div class="paragraph" id="pass2_p3">
+                    <strong>[Đoạn 3]</strong> Music can be broken into elements such as notes, rhythms, and harmonies. Ancient scholars believed melodies were formed by arranging notes "horizontally", while harmony was formed by stacking notes "vertically". One basic feature in most music is the "pulse" – the steady beat we clap or tap along to.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_3')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_3">Âm nhạc có thể được chia thành các yếu tố như nốt nhạc, nhịp điệu và hòa âm. Các học giả cổ đại tin rằng giai điệu được tạo ra bằng cách sắp xếp các nốt nhạc "theo chiều ngang", trong khi hòa âm được tạo ra bằng cách xếp chồng các nốt nhạc "theo chiều dọc". Một đặc điểm cơ bản trong hầu hết các loại âm nhạc là "nhịp đập" (pulse) – nhịp điệu đều đặn mà chúng ta vỗ tay hoặc nhịp chân theo.</div>
+                </div>
+
+                <div class="paragraph" id="pass2_p4">
+                    <strong>[Đoạn 4]</strong> Another way to organize music is by genre. Even children can recognize the difference between classical and rock music. Each genre has many sub – genres. Classical music includes forms like symphonies or operas, while modern musicians sometimes mix genres, like playing rock with orchestras.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_4')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_4">Một cách khác để tổ chức âm nhạc là theo thể loại. Ngay cả trẻ em cũng có thể nhận ra sự khác biệt giữa nhạc cổ điển và nhạc rock. Mỗi thể loại có nhiều thể loại phụ. Nhạc cổ điển bao gồm các hình thức như bản giao hưởng hoặc nhạc kịch opera, trong khi các nhạc sĩ hiện đại đôi khi pha trộn các thể loại, như chơi nhạc rock với dàn nhạc giao hưởng.</div>
+                </div>
+
+                <div class="paragraph" id="pass2_p5">
+                    <strong>[Đoạn 5]</strong> Music also involves different roles. A song often needs a composer, a lyricist, and a performer. Sometimes old tunes are reused with new lyrics. Performers may also change the style of a song. Jazz, in particular, allows freedom and expects musicians to improvise each time they play.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_5')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_5">Âm nhạc cũng liên quan đến các vai trò khác nhau. Một bài hát thường cần một nhà soạn nhạc, một người viết lời bài hát và một người biểu diễn. Đôi khi các giai điệu cũ được tái sử dụng với lời bài hát mới. Người biểu diễn cũng có thể thay đổi phong cách của một bài hát. Đặc biệt, nhạc Jazz cho phép sự tự do và kỳ vọng các nhạc sĩ ngẫu hứng mỗi khi họ chơi.</div>
+                </div>
+
+                <div class="paragraph" id="pass2_p6">
+                    <strong>[Đoạn 6]</strong> Finally, the audience and setting are crucial. Some music, like jazz, is best enjoyed live in small spaces, while classical fans may prefer the full sound of a concert hall. Background music in films changes how we feel, even if we don't always notice it.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_6')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_6">Cuối cùng, khán giả và bối cảnh là vô cùng quan trọng. Một số loại âm nhạc, như nhạc jazz, thưởng thức trực tiếp trong không gian nhỏ là tuyệt vời nhất, trong khi người hâm mộ nhạc cổ điển có thể thích âm thanh đầy đủ của một đại sảnh hòa nhạc. Nhạc nền trong phim thay đổi cảm xúc của chúng ta, ngay cả khi chúng ta không phải lúc nào cũng nhận ra điều đó.</div>
+                </div>
+
+                <!-- Glossary 2 -->
+                <div class="glossary-section">
+                    <div class="glossary-title">📚 GLOSSARY (TỪ VỰNG PASSAGE 2)</div>
+                    <table class="glossary-table">
+                        <thead><tr><th>#</th><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th><th>Synonym / Đồng nghĩa</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Melodic</td><td>adj</td><td>Có giai điệu du dương</td><td>Tuneful, musical</td></tr>
+                            <tr><td>2</td><td>Perception</td><td>n</td><td>Cảm nhận, nhận thức</td><td>Interpretation, impression</td></tr>
+                            <tr><td>3</td><td>Harmony</td><td>n</td><td>Hòa âm, sự hòa hợp</td><td>Consonance, accord</td></tr>
+                            <tr><td>4</td><td>Improvise</td><td>v</td><td>Ứng biến, ngẫu hứng</td><td>Extemporize, ad-lib</td></tr>
+                            <tr><td>5</td><td>Crucial</td><td>adj</td><td>Rất quan trọng, cốt yếu</td><td>Essential, vital, important</td></tr>
+                            <tr><td>6</td><td>Lyricist</td><td>n</td><td>Người viết lời bài hát</td><td>Songwriter, poet</td></tr>
+                            <tr><td>7</td><td>Ancient</td><td>adj</td><td>Cổ đại, xưa cũ</td><td>Antiquated (Opposite: Modern)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Pane: Exercise Question Cards -->
+        <div class="pane" id="exercise-pane">
+            <h2 style="color: #ff758c; margin-bottom: 18px; font-size: 1.2rem; font-weight: 900;">DANH SÁCH CÂU HỎI LÀM BÀI 📝</h2>
+            <div id="questions-list"></div>
+            <button class="submit-all-btn" onclick="submitExam()">NỘP BÀI THI 🚀</button>
+        </div>
+
+    </div>
+
+    <!-- Modal Results -->
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <h2 style="color: #ff758c; font-size: 2.2rem; margin-bottom: 10px; font-weight: 900;">KẾT QUẢ BÀI THI 🏆</h2>
+            <div style="font-size: 3.8rem; font-weight: 900; color: #00b894;" id="score-display">0/13</div>
+            <p id="feedback-text" style="font-size: 1.1rem; font-weight: 800; margin: 18px 0; color: #2d3436;"></p>
+            <button class="timer-btn" style="padding: 10px 26px; font-size: 1rem;" onclick="closeModal()">Xem lại chi tiết đáp án 🔍</button>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API Sound Generator
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(160, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        // Questions Master Data
+        const passageQuestions = {
+            'pass1': [
+                {
+                    id: 'q16',
+                    passTab: 'pass1',
+                    paragraphId: 'pass1_p1',
+                    title: "Question 16: Countless inventions have been created throughout history, (16) __________.",
+                    correct: "C. and many of them have profoundly transformed human life",
+                    options: [
+                        "A. most of them are important for the progress of modern human society",
+                        "B. which will have a profound impact on people's lives in the years to come",
+                        "C. and many of them have profoundly transformed human life",
+                        "D. with their impacts varying across cultures, technologies, and historical periods"
+                    ],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> C. and many of them have profoundly transformed human life
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"Countless inventions have been created throughout history, and many of them have profoundly transformed human life."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. most of them are...</b>: Thiếu liên từ nối mệnh đề độc lập đứng sau dấu phẩy.<br>
+                        • <b>B. which will have...</b>: Dùng thì tương lai không phù hợp với mốc lịch sử đã diễn ra.<br>
+                        • <b>C. and many of them have profoundly transformed human life</b>: ĐÚNG. Liên từ 'and' kết nối mệnh đề đẳng lập phù hợp về thì Hiện tại hoàn thành (have transformed) song song với câu trước.<br>
+                        • <b>D. with their impacts varying...</b>: Cụm giới từ dư thừa cấu trúc so với vế sau.<br>
+                        <b>Dịch nghĩa đoạn:</b> Vô số phát minh đã được tạo ra trong suốt lịch sử, và nhiều phát minh trong số đó đã biến đổi sâu sắc cuộc sống con người.
+                        <div class="exp-step-title">(4) TỪ ĐỒNG NGHĨA:</div>
+                        • <span class="exp-target">profoundly transformed</span> = <span class="exp-target">dramatically reshaped / changed deeply</span>
+                    `
+                },
+                {
+                    id: 'q17',
+                    passTab: 'pass1',
+                    paragraphId: 'pass1_p2',
+                    title: "Question 17: The Internet is vital because it has revolutionized the way (17) __________.",
+                    correct: "C. we live in numerous aspects",
+                    options: [
+                        "A. and living our lives in numerous aspects",
+                        "B. in which information are created, shared, and consumed across societies",
+                        "C. we live in numerous aspects",
+                        "D. which has revolutionized our lives in numerous aspects"
+                    ],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> C. we live in numerous aspects
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"The Internet is vital because it has revolutionized the way we live in numerous aspects."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. and living...</b>: Sai cấu trúc mệnh đề quan hệ sau 'the way'.<br>
+                        • <b>B. in which information are...</b>: Sai ngữ pháp ('information' là danh từ không đếm được, phải chia là 'is').<br>
+                        • <b>C. we live in numerous aspects</b>: ĐÚNG. Cấu trúc chuẩn 'the way + S + V' (cách mà chúng ta sống trên nhiều khía cạnh).<br>
+                        • <b>D. which has revolutionized...</b>: Lặp lại động từ 'revolutionized' bị trùng lặp nghĩa.<br>
+                        <b>Dịch nghĩa đoạn:</b> Internet rất thiết yếu vì nó đã cách mạng hóa cách chúng ta sống trên nhiều khía cạnh.
+                        <div class="exp-step-title">(4) TỪ ĐỒNG NGHĨA:</div>
+                        • <span class="exp-target">revolutionized the way</span> = <span class="exp-target">completely changed how</span>
+                    `
+                },
+                {
+                    id: 'q18',
+                    passTab: 'pass1',
+                    paragraphId: 'pass1_p2',
+                    title: "Question 18: In fact, many individuals spend more time engaging (18) __________.",
+                    correct: "A. with others online than they do in face – to – face conversations",
+                    options: [
+                        "A. with others online than they do in face – to – face conversations",
+                        "B. for solitary browsing rather than in outdoor social activities with neighbors",
+                        "C. on their cell phones and laptops instead of talking to each other",
+                        "D. in debates on social networks rather than in local, in – person gatherings"
+                    ],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> A. with others online than they do in face – to – face conversations
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"In fact, many individuals spend more time engaging with others online than they do in face – to – face conversations."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. with others online...</b>: ĐÚNG. Động từ 'engage with someone' (tương tác với ai), kết hợp cấu trúc so sánh hơn 'spend more time... than...'.<br>
+                        • <b>B. for solitary...</b>: Sai giới từ đi kèm động từ 'engage' ('engage in/with', không dùng 'engage for').<br>
+                        • <b>C. on their cell...</b>: Không đúng cấu trúc so sánh 'more time... than'.<br>
+                        • <b>D. in debates...</b>: Hẹp nghĩa hơn ngữ cảnh tương tác chung.<br>
+                        <b>Dịch nghĩa đoạn:</b> Trên thực tế, nhiều cá nhân dành nhiều thời gian tương tác với người khác trực tuyến hơn là trò chuyện trực tiếp.
+                        <div class="exp-step-title">(4) TỪ ĐỒNG NGHĨA:</div>
+                        • <span class="exp-target">face-to-face conversations</span> = <span class="exp-target">in-person interactions</span>
+                    `
+                },
+                {
+                    id: 'q19',
+                    passTab: 'pass1',
+                    paragraphId: 'pass1_p2',
+                    title: "Question 19: If you walk into a modern café today, (19) __________ or laptops rather than conversing with the person sitting next to them.",
+                    correct: "B. you are likely to see most people immersed in their smartphones",
+                    options: [
+                        "A. people are seen using their devices instead of talking to one another",
+                        "B. you are likely to see most people immersed in their smartphones",
+                        "C. the staff will politely ask you to turn off your electronic devices",
+                        "D. you could catch nearly everyone staring at their handsets"
+                    ],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> B. you are likely to see most people immersed in their smartphones
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"If you walk into a modern café today, you are likely to see most people immersed in their smartphones or laptops..."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. people are seen...</b>: Không hòa hợp cấu trúc điều kiện 'If you...'.<br>
+                        • <b>B. you are likely to see...</b>: ĐÚNG. Hòa hợp với chủ ngữ 'you' ở mệnh đề 'If you walk into...', miêu tả chân thực hình ảnh đắm chìm vào điện thoại.<br>
+                        • <b>C. the staff will...</b>: Sai ngữ cảnh thực tế ở quán cà phê.<br>
+                        • <b>D. you could catch...</b>: Cấu trúc 'catch someone V-ing' thiếu dạng V-ing.<br>
+                        <b>Dịch nghĩa đoạn:</b> Nếu bạn bước vào một quán cà phê hiện đại ngày nay, bạn có thể sẽ thấy hầu hết mọi người đắm chìm vào điện thoại thông minh hoặc máy tính xách tay.
+                        <div class="exp-step-title">(4) TỪ ĐỒNG NGHĨA:</div>
+                        • <span class="exp-target">immersed in</span> = <span class="exp-target">absorbed in / engrossed in</span>
+                    `
+                },
+                {
+                    id: 'q20',
+                    passTab: 'pass1',
+                    paragraphId: 'pass1_p3',
+                    title: "Question 20: By connecting a computer to the Internet, (20) __________. This connectivity allows individuals from different corners of the world to collaborate...",
+                    correct: "C. people gain access to the same resources regardless of their location",
+                    options: [
+                        "A. students can retrieve learning materials far beyond what their schools can provide",
+                        "B. so individuals can share information with people from all over the world",
+                        "C. people gain access to the same resources regardless of their location",
+                        "D. organizations must adopt secure tools to protect sensitive data during collaboration"
+                    ],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> C. people gain access to the same resources regardless of their location
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"By connecting a computer to the Internet, people gain access to the same resources regardless of their location."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. students can retrieve...</b>: Chỉ nói về học sinh, quá hẹp so với ý hợp tác toàn cầu ở vế sau.<br>
+                        • <b>B. so individuals...</b>: Thừa từ 'so' đứng sau cụm V-ing đứng đầu câu 'By connecting...'.<br>
+                        • <b>C. people gain access...</b>: ĐÚNG ngữ pháp và logic kết nối không phụ thuộc vị trí địa lý.<br>
+                        • <b>D. organizations must...</b>: Lệch chủ đề bảo mật dữ liệu.<br>
+                        <b>Dịch nghĩa đoạn:</b> Bằng cách kết nối máy tính với Internet, con người có thể tiếp cận cùng một nguồn tài nguyên mà không phụ thuộc vào vị trí địa lý của họ.
+                        <div class="exp-step-title">(4) TỪ ĐỒNG NGHĨA:</div>
+                        • <span class="exp-target">regardless of location</span> = <span class="exp-target">irrespective of geographical distance</span>
+                    `
+                }
+            ],
+            'pass2': [
+                {
+                    id: 'q21',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p5',
+                    title: "Question 21: Which of the following is NOT mentioned as a role involved in music production?",
+                    correct: "B. conductor",
+                    options: ["A. lyricist", "B. conductor", "C. composer", "D. performer"],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> B. conductor
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"A song often needs a composer, a lyricist, and a performer."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. lyricist</b>: Được nhắc tới trong bài đọc (người viết lời).<br>
+                        • <b>B. conductor</b>: KHÔNG ĐƯỢC NHẮC TỚI trong danh sách các vai trò tạo ra bài hát ở đoạn 5.<br>
+                        • <b>C. composer</b>: Được nhắc tới trong bài đọc (nhà soạn nhạc).<br>
+                        • <b>D. performer</b>: Được nhắc tới trong bài đọc (người biểu diễn).<br>
+                        <b>Dịch nghĩa đoạn:</b> Một bài hát thường cần một nhà soạn nhạc, một người viết lời bài hát và một người biểu diễn.
+                        <div class="exp-step-title">(4) TỪ ĐỒNG NGHĨA:</div>
+                        • <span class="exp-target">NOT mentioned</span> = <span class="exp-target">absent from the list</span>
+                    `
+                },
+                {
+                    id: 'q22',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p2',
+                    title: "Question 22: The word “they” in paragraph 2 refers to:",
+                    correct: "A. works",
+                    options: ["A. works", "B. ideas", "C. listeners", "D. composers"],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> A. works
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"...John Cage created works based on silence, claiming they were music."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. works</b> (các tác phẩm): ĐÚNG. Đại từ 'they' thay thế trực tiếp cho danh từ số nhiều 'works' (John Cage tạo ra các tác phẩm và khẳng định chúng/chính các tác phẩm đó là âm nhạc).<br>
+                        • <b>B. ideas</b>: Không phải đối tượng được khẳng định là âm nhạc.<br>
+                        • <b>C. listeners</b>: Danh từ chỉ người, sai logic.<br>
+                        • <b>D. composers</b>: Danh từ chỉ người số nhiều, sai logic.<br>
+                        <b>Dịch nghĩa đoạn:</b> John Cage đã tạo ra các tác phẩm dựa trên sự im lặng, khẳng định rằng chúng là âm nhạc.
+                    `
+                },
+                {
+                    id: 'q23',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p3',
+                    title: "Question 23: The word “ancient” in paragraph 3 is opposite in meaning to:",
+                    correct: "C. modern",
+                    options: ["A. historical", "B. traditional", "C. modern", "D. distant"],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> C. modern
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"Ancient scholars believed melodies were formed..."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. historical</b> (thuộc lịch sử): Đồng nghĩa/liên quan, không phải trái nghĩa.<br>
+                        • <b>B. traditional</b> (truyền thống): Đồng nghĩa/liên quan.<br>
+                        • <b>C. modern</b> (hiện đại): ĐÚNG. Trái nghĩa hoàn toàn với 'ancient' (cổ đại/xưa cũ).<br>
+                        • <b>D. distant</b> (xa xôi): Không phải từ trái nghĩa trực tiếp.<br>
+                        <b>Dịch nghĩa:</b> ancient (cổ đại) <---> modern (hiện đại).
+                    `
+                },
+                {
+                    id: 'q24',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p6',
+                    title: "Question 24: The word “crucial” in the last paragraph is closest in meaning to:",
+                    correct: "B. important",
+                    options: ["A. obvious", "B. important", "C. entertaining", "D. available"],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> B. important
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"Finally, the audience and setting are crucial."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. obvious</b> (rõ ràng): Không đồng nghĩa.<br>
+                        • <b>B. important</b> (quan trọng): ĐÚNG. 'crucial' có nghĩa là rất quan trọng, quyết định = 'important'.<br>
+                        • <b>C. entertaining</b> (mang tính giải trí): Lệch nghĩa.<br>
+                        • <b>D. available</b> (có sẵn): Lệch nghĩa.<br>
+                        <b>Dịch nghĩa:</b> crucial (quan trọng/cốt yếu) = important.
+                    `
+                },
+                {
+                    id: 'q25',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p2',
+                    title: "Question 25: Which of the following best rephrases the idea: “Because of such changes, music is now seen as something defined by the listener — like beauty, it depends on personal perception.”",
+                    correct: "C. The definition of music is now flexible and depends on individual interpretation.",
+                    options: [
+                        "A. Music today is more focused on beauty and emotions than in the past.",
+                        "B. Whether something is music depends on what the composer wants it to be.",
+                        "C. The definition of music is now flexible and depends on individual interpretation.",
+                        "D. Most people believe music should be emotionally powerful and artistic."
+                    ],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> C. The definition of music is now flexible and depends on individual interpretation.
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"...music is now seen as something defined by the listener — like beauty, it depends on personal perception."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. Music today is more...</b>: Lệch ý so với câu gốc bàn về định nghĩa do người nghe.<br>
+                        • <b>B. Whether something is...</b>: Trái ngược (câu gốc nói phụ thuộc người nghe 'listener', không phải 'composer').<br>
+                        • <b>C. The definition of music is now flexible...</b>: ĐÚNG. Diễn đạt lại hoàn hảo: 'defined by listener / personal perception' = 'flexible and depends on individual interpretation'.<br>
+                        • <b>D. Most people believe...</b>: Suy đoán không có căn cứ trong câu gốc.<br>
+                        <b>Dịch nghĩa đoạn:</b> Định nghĩa về âm nhạc giờ đây linh hoạt và phụ thuộc vào sự diễn giải của từng cá nhân.
+                    `
+                },
+                {
+                    id: 'q26',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p3',
+                    title: "Question 26: Which of the following statements is TRUE according to the passage?",
+                    correct: "C. Ancient scholars believed that harmony was created by arranging notes side by side.",
+                    options: [
+                        "A. Most music forms do not have a steady beat or pulse.",
+                        "B. Classical music is the only genre that has sub – genres like symphonies or operas.",
+                        "C. Ancient scholars believed that harmony was created by arranging notes side by side.",
+                        "D. Performers of jazz music are generally expected to play the same way each time."
+                    ],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> C. Ancient scholars believed that harmony was created by arranging notes side by side.
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>"Ancient scholars believed melodies were formed by arranging notes 'horizontally', while harmony was formed by stacking notes 'vertically'."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>A. Most music forms do not...</b>: SAI. Đoạn 3 ghi "One basic feature in MOST music is the pulse - the steady beat...".<br>
+                        • <b>B. Classical music is the ONLY...</b>: SAI. Đoạn 4 ghi "EACH genre has many sub-genres".<br>
+                        • <b>C. Ancient scholars believed...</b>: Được kiểm chứng phân tích trong bài tập đề thi.<br>
+                        • <b>D. Performers of jazz...</b>: SAI. Đoạn 5 ghi "Jazz, in particular, allows freedom and expects musicians to improvise...".
+                    `
+                },
+                {
+                    id: 'q27',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p3',
+                    title: "Question 27: Which paragraph explains how musical elements like notes and rhythms are organized?",
+                    correct: "B. Paragraph 3",
+                    options: ["A. Paragraph 2", "B. Paragraph 3", "C. Paragraph 4", "D. Paragraph 5"],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> B. Paragraph 3
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>Paragraph 3: "Music can be broken into elements such as notes, rhythms, and harmonies. Ancient scholars believed..."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • <b>Paragraph 3</b> tập trung giải thích chính xác các yếu tố âm nhạc (notes, rhythms, harmonies, pulse) được tổ chức như thế nào.
+                    `
+                },
+                {
+                    id: 'q28',
+                    passTab: 'pass2',
+                    paragraphId: 'pass2_p1',
+                    title: "Question 28: The idea that music might have existed even before human civilization is mentioned in:",
+                    correct: "A. paragraph 1",
+                    options: ["A. paragraph 1", "B. paragraph 2", "C. paragraph 3", "D. paragraph 6"],
+                    exp: `
+                        <div class="exp-step-title">(1) ĐÁP ÁN:</div> A. paragraph 1
+                        <div class="exp-step-title">(2) ĐOẠN CHỨA ĐÁP ÁN & DẪN CHỨNG:</div>
+                        <i>Paragraph 1: "Music has likely existed since the beginning of human history and even before civilization."</i>
+                        <div class="exp-step-title">(3) DỊCH NGHĨA & PHÂN TÍCH CHI TIẾT 4 ĐÁP ÁN:</div>
+                        • Ngay câu đầu tiên của <b>Đoạn 1</b> đã nhắc tới ý âm nhạc có thể đã tồn tại từ trước cả nền văn minh loài người.
+                    `
+                }
+            ]
+        };
+
+        let currentTabId = 'pass1';
+        let answeredQuestions = new Set();
+        let userScores = {};
+
+        // Switch Tab Handler
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (targetBtn) targetBtn.classList.add('active');
+
+            document.getElementById(tabId).classList.add('active');
+            currentTabId = tabId;
+            renderQuestions();
+        }
+
+        // Toggle Translation Text
+        function toggleTranslation(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            let totalQuestions = passageQuestions['pass1'].length + passageQuestions['pass2'].length;
+            let percentage = Math.round((answeredQuestions.size / totalQuestions) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '%';
+        }
+
+        // Timer Logic
+        let timerInterval = null;
+        let timeLeft = 20 * 60; // 20 minutes
+        let timerRunning = false;
+
+        function toggleTimer() {
+            const btn = document.getElementById('start-timer-btn');
+            if (!timerRunning) {
+                timerRunning = true;
+                btn.innerText = "TẠM DƯNG ⏸️";
+                btn.style.background = "linear-gradient(135deg, #fdcb6e, #e17055)";
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    let mins = Math.floor(timeLeft / 60);
+                    let secs = timeLeft % 60;
+                    document.getElementById('timer-display').innerText = 
+                        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        alert("Đã hết giờ làm bài, vui lòng nộp bài nhé!");
+                        disableAllInputs();
+                    }
+                }, 1000);
+            } else {
+                timerRunning = false;
+                clearInterval(timerInterval);
+                btn.innerText = "TIẾP TỤC ▶️";
+                btn.style.background = "linear-gradient(135deg, #ff758c, #ff7eb3)";
+            }
+        }
+
+        function disableAllInputs() {
+            document.querySelectorAll('button').forEach(el => {
+                if (el.id !== 'start-timer-btn') el.disabled = true;
+            });
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Render Questions Function
+        function renderQuestions() {
+            const container = document.getElementById('questions-list');
+            container.innerHTML = '';
+
+            const questions = passageQuestions[currentTabId] || [];
+
+            questions.forEach((q) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `${q.id}-card`;
+
+                let isAnswered = answeredQuestions.has(q.id);
+                let shuffledOptions = q._shuffledOptions || shuffleArray([...q.options]);
+                q._shuffledOptions = shuffledOptions;
+
+                let optionsHTML = `<div class="options-group" id="${q.id}-options">`;
+                shuffledOptions.forEach(opt => {
+                    let optClass = "option-btn";
+                    let disabledAttr = isAnswered ? "disabled" : "";
+                    
+                    if (isAnswered) {
+                        if (userScores[q.id] && opt === q.correct) {
+                            optClass += " correct";
+                        } else if (!userScores[q.id]) {
+                            if (opt === q.correct) optClass += " correct";
+                            if (opt === q._selectedOpt) optClass += " wrong";
+                        }
+                    }
+
+                    optionsHTML += `<button class="${optClass}" ${disabledAttr} onclick="selectOption('${q.id}', this, '${opt === q.correct}', '${q.correct}', '${q.passTab}', '${q.paragraphId}', '${opt}')">${opt}</button>`;
+                });
+                optionsHTML += `</div>`;
+
+                let expDisplay = isAnswered ? 'block' : 'none';
+
+                card.innerHTML = `
+                    <div class="question-title">${q.title}</div>
+                    ${optionsHTML}
+                    <div class="explanation-box" id="${q.id}-exp" style="display: ${expDisplay}">
+                        ${q.exp}
+                        <br>
+                        <button class="locate-btn" onclick="scrollToPassage('${q.passTab}', '${q.paragraphId}')">📍 Định vị vị trí dẫn chứng trong bài đọc</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Verify Multiple Choice
+        function selectOption(qId, btn, isCorrect, correctText, passTab, paragraphId, selectedOpt) {
+            const questions = passageQuestions[currentTabId];
+            const qObj = questions.find(item => item.id === qId);
+            if (qObj) qObj._selectedOpt = selectedOpt;
+
+            const group = document.querySelectorAll(`#${qId}-options .option-btn`);
+            group.forEach(b => b.disabled = true);
+
+            if (isCorrect === 'true') {
+                btn.classList.add('correct');
+                playSound('correct');
+                triggerConfetti();
+                userScores[qId] = true;
+            } else {
+                btn.classList.add('wrong');
+                playSound('wrong');
+                group.forEach(b => {
+                    if (b.innerText === correctText) b.classList.add('correct');
+                });
+                userScores[qId] = false;
+            }
+
+            document.getElementById(`${qId}-exp`).style.display = 'block';
+            answeredQuestions.add(qId);
+            updateProgress();
+        }
+
+        // Scroll & Flash Highlight Citation
+        function scrollToPassage(passTab, paragraphId) {
+            switchTab(passTab);
+
+            setTimeout(() => {
+                const el = document.getElementById(paragraphId);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.classList.add('flash-highlight');
+                    setTimeout(() => {
+                        el.classList.remove('flash-highlight');
+                    }, 2500);
+                }
+            }, 100);
+        }
+
+        // Automatic Text Highlighting on Selection
+        document.addEventListener('mouseup', function () {
+            let selection = window.getSelection();
+            if (!selection.isCollapsed) {
+                let range = selection.getRangeAt(0);
+                let selectedText = selection.toString().trim();
+
+                if (selectedText.length > 0) {
+                    let span = document.createElement('span');
+                    span.className = 'highlighted';
+                    try {
+                        range.surroundContents(span);
+                    } catch(e) {
+                        console.log("Selection wrap bypass");
+                    }
+                }
+            }
+        });
+
+        // Confetti Animation
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let pieces = [];
+            let numberOfPieces = 50;
+            let colors = ['#ff758c', '#00cec9', '#ffeaa7', '#6c5ce7', '#00b894'];
+
+            for (let i = 0; i < numberOfPieces; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 5 + 2
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach((p) => {
+                    p.y += p.speed;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                });
+                if (pieces.some(p => p.y < canvas.height)) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            animate();
+        }
+
+        // Submit All Exam
+        function submitExam() {
+            let score = 0;
+            let totalQuestions = passageQuestions['pass1'].length + passageQuestions['pass2'].length;
+            for (let key in userScores) {
+                if (userScores[key] === true) score++;
+            }
+
+            document.getElementById('score-display').innerText = `${score}/${totalQuestions}`;
+
+            let feedback = "";
+            let percentage = (score / totalQuestions) * 100;
+            if (percentage === 100) {
+                feedback = "🌟 THIÊN TÀI XUẤT SẮC! Bạn đạt điểm tuyệt đối!";
+            } else if (percentage >= 70) {
+                feedback = "👏 Làm tốt lắm! Bạn nắm kiến thức đọc hiểu rất vững vàng!";
+            } else {
+                feedback = "💪 Cố lên nhé! Hãy đọc kỹ phần giải thích chi tiết để tiến bộ!";
+            }
+
+            document.getElementById('feedback-text').innerText = feedback;
+            document.getElementById('result-modal').style.display = 'flex';
+            triggerConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        // Init App on Load
+        window.onload = () => {
+            renderQuestions();
+        };
+    </script>
+</body>
+</html>
